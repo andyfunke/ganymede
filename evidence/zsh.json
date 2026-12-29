@@ -1,0 +1,194 @@
+{
+  "after": {
+    "caches": [],
+    "databases": [],
+    "local": [],
+    "registrations": [],
+    "session": [
+      "atlas.multiverse.2:268f0c4:/:[]"
+    ]
+  },
+  "before": {
+    "caches": [],
+    "databases": [],
+    "local": [],
+    "registrations": [],
+    "session": [
+      "atlas.multiverse.2:268f0c4:/:[]"
+    ]
+  },
+  "blocked": [
+    "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+  ],
+  "browser": "HeadlessChrome/159.0.8154.112",
+  "channels": 0,
+  "checks": {
+    "assets": "PASS",
+    "bank": "PASS",
+    "channels": "UNKNOWN",
+    "controlCookie": "PASS",
+    "controlDatabase": "PASS",
+    "controlDeletion": "PASS",
+    "controlExecution": "PASS",
+    "controlOffline": "PASS",
+    "controlPost": "PASS",
+    "controlRetained": "PASS",
+    "controlStorage": "PASS",
+    "controlWorker": "PASS",
+    "decoder": "PASS",
+    "delivery": "FAIL",
+    "erase": "NOT RUN",
+    "import": "PASS",
+    "inert": "PASS",
+    "janus": "PASS",
+    "markers": "PASS",
+    "mutations": "PASS",
+    "offlineImport": "PASS",
+    "offlineJanus": "PASS",
+    "offlineSilence": "PASS",
+    "persistence": "PASS",
+    "reconstruction": "PASS"
+  },
+  "cleanup": true,
+  "cookieCount": 0,
+  "failures": [
+    ""
+  ],
+  "focus": "all",
+  "matches": 0,
+  "mission": "atlas",
+  "offline": "825962742bca05d59cb169531b88c61b",
+  "offlineWitness": {
+    "bank": true,
+    "bound": true,
+    "code": true,
+    "decoder": true,
+    "eraseOffered": false,
+    "inert": true,
+    "mutations": true,
+    "name": "dispatch_825962742bca05d59cb169531b88c61b",
+    "probe": true
+  },
+  "online": "0e4c856dbbdc3072eec5a31cd1eddde1",
+  "onlineWitness": {
+    "bound": true,
+    "inert": true,
+    "name": "dispatch_0e4c856dbbdc3072eec5a31cd1eddde1",
+    "probe": true
+  },
+  "requests": [
+    {
+      "blocked": null,
+      "body": false,
+      "id": "2D2127931998EEB36D8AE9FE502677F4",
+      "method": "GET",
+      "permitted": true,
+      "phase": "delivery",
+      "status": 200,
+      "url": "https://atlas.staticdomains.app/",
+      "worker": false
+    },
+    {
+      "blocked": "csp",
+      "body": false,
+      "id": "1475.2",
+      "method": "GET",
+      "permitted": false,
+      "phase": "delivery",
+      "status": null,
+      "url": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+      "worker": false
+    },
+    {
+      "blocked": null,
+      "body": false,
+      "id": "79960AFEC27781110CDDACB8A8044A88",
+      "method": "GET",
+      "permitted": true,
+      "phase": "online",
+      "status": 200,
+      "url": "https://atlas.staticdomains.app/runtime/janus-213644b/player.js?build=1e1ab0f27e254f08",
+      "worker": false
+    },
+    {
+      "blocked": null,
+      "body": false,
+      "id": "1475.4",
+      "method": "GET",
+      "permitted": true,
+      "phase": "online",
+      "status": 200,
+      "url": "https://atlas.staticdomains.app/runtime/janus-213644b/pyodide.js",
+      "worker": true
+    },
+    {
+      "blocked": null,
+      "body": false,
+      "id": "1475.5",
+      "method": "GET",
+      "permitted": true,
+      "phase": "online",
+      "status": 200,
+      "url": "https://atlas.staticdomains.app/runtime/janus-213644b/python_stdlib.zip",
+      "worker": true
+    },
+    {
+      "blocked": null,
+      "body": false,
+      "id": "1475.6",
+      "method": "GET",
+      "permitted": true,
+      "phase": "online",
+      "status": 200,
+      "url": "https://atlas.staticdomains.app/runtime/janus-213644b/pyodide.asm.wasm",
+      "worker": true
+    },
+    {
+      "blocked": null,
+      "body": false,
+      "id": "1475.7",
+      "method": "GET",
+      "permitted": true,
+      "phase": "online",
+      "status": 200,
+      "url": "https://atlas.staticdomains.app/runtime/janus-213644b/pyodide-lock.json",
+      "worker": true
+    },
+    {
+      "blocked": null,
+      "body": false,
+      "id": "1475.8",
+      "method": "GET",
+      "permitted": true,
+      "phase": "online",
+      "status": 200,
+      "url": "https://atlas.staticdomains.app/runtime/janus-213644b/pyodide.asm.js",
+      "worker": true
+    },
+    {
+      "blocked": null,
+      "body": false,
+      "id": "1475.9",
+      "method": "GET",
+      "permitted": true,
+      "phase": "online",
+      "status": 200,
+      "url": "https://atlas.staticdomains.app/runtime/janus-213644b/sqlite3-1.0.0-cp312-cp312-pyodide_2024_0_wasm32.whl",
+      "worker": true
+    }
+  ],
+  "responses": [
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200
+  ],
+  "time": "2026-12-29T02:55:53Z",
+  "verdict": "FAIL",
+  "workerAssets": 6,
+  "writes": 0
+}
