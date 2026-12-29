@@ -53,14 +53,16 @@ Exit **0** means all requested checks passed. **1** means a violation or a faile
 
 For example, a third-party script attempt counts against the strict delivery rule even when the browser blocks it. Look at the request's `blocked` field. The `markers` check asks whether either unique token occurred in the observed network events. The `offlineSilence` check asks whether the browser reported any new requests during the offline exercise.
 
-The current Atlas release lacks the complete erase control. Ganymede leaves that trial **NOT RUN**. Closing the disposable browser cannot give Atlas erasure credit.
+**Channels** passes only after Chrome reports four deliberate connection attempts in the control, covering WebSocket and WebTransport from both a page and a worker. Ganymede then expects silence from Atlas on those channels. Missing positive evidence leaves coverage UNKNOWN.
+
+**Erase** opens the real Atlas menu after the offline exercise. It checks the loaded program, worlds, bank and moves, cancels deletion once, then confirms. It follows the reload, checks worker detachment and storage removals, and looks for both programs again. The unrelated session marker must survive. Only the disposable test tab is erased.
 
 ## Follow the evidence
 
 1. [Qualify the observer](browser/control.js). A simulated site submits a marked POST, exercises a worker, sets a cookie, creates a database, writes and deletes a value and deliberately leaves another behind. Its HTML and POST response are supplied locally through the browser protocol. A final disconnected request must produce the browser's offline error.
-2. [Inspect the permitted paths](assets.txt). The initial page and seven exact same-origin GETs are allowed. The worker version is pinned. The reference hashes describe the source release. Runtime checks compare destinations and request shape. They do not authenticate downloaded bytes.
+2. [Inspect the permitted paths](assets.txt). The initial page, seven exact same-origin asset paths and the document reload triggered by erasure are allowed. The worker version is pinned. The reference hashes describe the source release. Runtime checks compare destinations and request shape. They do not authenticate downloaded bytes.
 3. [Read the actual interactions](browser/play.js). Drop a uniquely named file, select a real knot, inspect its Janus packet and cast. Repeat disconnected with a new name. Decode, reconstruct a Python function, carry its text into TestGen, inspect a mutation and bank a geometry on Orbit 48.
-4. [Inspect storage](browser/storage.js). Look at the before and after inventories and the stream of local storage changes. Session storage is expected.
+4. [Prepare erasure](browser/erase.js), [confirm](browser/confirm.js) and [check the new document](browser/after.js). [Inspect storage](browser/storage.js). Look at the before and after inventories and the stream of local storage changes. Session storage is expected.
 5. Compare the observations with the [PowerShell checks](ganymede.ps1) or [Unix checks](shell/observations.jq). The transport is in [observe.ps1](observe.ps1) and [observe.sh](shell/observe.sh).
 
-Read the [coverage limits](LIMITATIONS.md), [mission contract](PLAN.md) and [validation ledger](VALIDATION.md). The report checker in [tests/accept.ps1](tests/accept.ps1) exercises its own counterexamples without a browser. Pass a report path to check evidence against the pinned Atlas release. It can accept a well-supported failing investigation.
+Read the [coverage limits](LIMITATIONS.md), [mission contract](PLAN.md) and [validation ledger](VALIDATION.md). The report checker in [tests/accept.ps1](tests/accept.ps1) exercises its own counterexamples without a browser. Pass a report path to check evidence against the pinned Atlas release. It requires a successful mission and challenges that report with deliberately broken copies.

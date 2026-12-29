@@ -48,7 +48,7 @@ observe_event() {
         *'"method":"Page.loadEventFired"'*) loaded=true ;;
     esac
     case "$msg" in
-        *'"method":"Network.'*|*'"method":"DOMStorage.'*|*'"method":"Runtime.consoleAPICalled"'*)
+        *'"method":"Target.attachedToTarget"'*|*'"method":"Target.detachedFromTarget"'*|*'"method":"Network.'*|*'"method":"DOMStorage.'*|*'"method":"Runtime.consoleAPICalled"'*)
             printf '%s\n' "$msg" >> "$work/$phase"
             ;;
     esac
@@ -88,6 +88,10 @@ evaluate() {
 navigate() {
     loaded=false
     call Page.navigate "{\"url\":\"$1\"}"
+    wait_document "$1"
+}
+
+wait_document() {
     local deadline=$((SECONDS+45))
     until [[ $loaded == true ]]; do
         if (( SECONDS > deadline )); then echo 'Navigation timed out' >&2; exit 2; fi

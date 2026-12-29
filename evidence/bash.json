@@ -1,183 +1,174 @@
 {
-  "after": {
-    "caches": [],
-    "databases": [],
+  "erasure": {
+    "populated": true,
+    "time": 1798514405070,
+    "cancelled": true,
+    "confirmed": true,
+    "fresh": true,
+    "empty": true,
+    "scoped": true,
+    "clean": true,
+    "recentRemoved": true,
+    "historyRemoved": true,
+    "atlasHistoryRemoved": true,
+    "workerDetached": true
+  },
+  "reset": {
     "local": [],
-    "registrations": [],
     "session": [
+      "ganymede.keep",
       "atlas.multiverse.2:268f0c4:/:[]"
-    ]
+    ],
+    "databases": [],
+    "caches": [],
+    "registrations": []
+  },
+  "online": "53c10f103764b715bed477760d95ceae",
+  "offline": "a344e3b9c1beeb6acb34169d7a06bc53",
+  "onlineWitness": {
+    "name": "dispatch_53c10f103764b715bed477760d95ceae",
+    "bound": true,
+    "probe": true,
+    "inert": true
+  },
+  "offlineWitness": {
+    "name": "dispatch_a344e3b9c1beeb6acb34169d7a06bc53",
+    "bound": true,
+    "probe": true,
+    "decoder": true,
+    "code": true,
+    "mutations": true,
+    "bank": true,
+    "inert": true
   },
   "before": {
-    "caches": [],
-    "databases": [],
     "local": [],
-    "registrations": [],
     "session": [
       "atlas.multiverse.2:268f0c4:/:[]"
-    ]
+    ],
+    "databases": [],
+    "caches": [],
+    "registrations": []
   },
-  "blocked": [
-    "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
-  ],
-  "browser": "HeadlessChrome/159.0.8154.112",
-  "channels": 0,
-  "checks": {
-    "assets": "PASS",
-    "bank": "PASS",
-    "channels": "UNKNOWN",
-    "controlCookie": "PASS",
-    "controlDatabase": "PASS",
-    "controlDeletion": "PASS",
-    "controlExecution": "PASS",
-    "controlOffline": "PASS",
-    "controlPost": "PASS",
-    "controlRetained": "PASS",
-    "controlStorage": "PASS",
-    "controlWorker": "PASS",
-    "decoder": "PASS",
-    "delivery": "FAIL",
-    "erase": "NOT RUN",
-    "import": "PASS",
-    "inert": "PASS",
-    "janus": "PASS",
-    "markers": "PASS",
-    "mutations": "PASS",
-    "offlineImport": "PASS",
-    "offlineJanus": "PASS",
-    "offlineSilence": "PASS",
-    "persistence": "PASS",
-    "reconstruction": "PASS"
-  },
-  "cleanup": true,
-  "cookieCount": 0,
-  "failures": [
-    ""
-  ],
-  "focus": "all",
-  "matches": 0,
-  "mission": "atlas",
-  "offline": "dd9dc589ecc700eb40400279dd4cd118",
-  "offlineWitness": {
-    "bank": true,
-    "bound": true,
-    "code": true,
-    "decoder": true,
-    "eraseOffered": false,
-    "inert": true,
-    "mutations": true,
-    "name": "dispatch_dd9dc589ecc700eb40400279dd4cd118",
-    "probe": true
-  },
-  "online": "62712700366661eed2dddc888e5f3396",
-  "onlineWitness": {
-    "bound": true,
-    "inert": true,
-    "name": "dispatch_62712700366661eed2dddc888e5f3396",
-    "probe": true
+  "after": {
+    "local": [],
+    "session": [
+      "atlas.multiverse.2:268f0c4:/:[]"
+    ],
+    "databases": [],
+    "caches": [],
+    "registrations": []
   },
   "requests": [
     {
+      "id": "1BBD01555344790A833A3B5A9207B216",
       "blocked": null,
-      "body": false,
-      "id": "2891628B2EE2F01345E6E0172EE8BE6B",
-      "method": "GET",
-      "permitted": true,
-      "phase": "delivery",
       "status": 200,
       "url": "https://atlas.staticdomains.app/",
-      "worker": false
-    },
-    {
-      "blocked": "csp",
-      "body": false,
-      "id": "1179.2",
-      "method": "GET",
-      "permitted": false,
       "phase": "delivery",
-      "status": null,
-      "url": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
-      "worker": false
+      "method": "GET",
+      "worker": false,
+      "body": false,
+      "permitted": true
     },
     {
+      "id": "58451A05CFAB544820BD1E169169B465",
       "blocked": null,
-      "body": false,
-      "id": "37A456FB1B9DF5723603A6FB32C9B7C6",
-      "method": "GET",
-      "permitted": true,
-      "phase": "online",
       "status": 200,
       "url": "https://atlas.staticdomains.app/runtime/janus-213644b/player.js?build=1e1ab0f27e254f08",
-      "worker": false
+      "phase": "online",
+      "method": "GET",
+      "worker": false,
+      "body": false,
+      "permitted": true
     },
     {
+      "id": "1486.3",
       "blocked": null,
-      "body": false,
-      "id": "1179.4",
-      "method": "GET",
-      "permitted": true,
-      "phase": "online",
       "status": 200,
       "url": "https://atlas.staticdomains.app/runtime/janus-213644b/pyodide.js",
-      "worker": true
+      "phase": "online",
+      "method": "GET",
+      "worker": true,
+      "body": false,
+      "permitted": true
     },
     {
+      "id": "1486.4",
       "blocked": null,
-      "body": false,
-      "id": "1179.5",
-      "method": "GET",
-      "permitted": true,
-      "phase": "online",
       "status": 200,
       "url": "https://atlas.staticdomains.app/runtime/janus-213644b/python_stdlib.zip",
-      "worker": true
+      "phase": "online",
+      "method": "GET",
+      "worker": true,
+      "body": false,
+      "permitted": true
     },
     {
+      "id": "1486.5",
       "blocked": null,
-      "body": false,
-      "id": "1179.6",
-      "method": "GET",
-      "permitted": true,
-      "phase": "online",
       "status": 200,
       "url": "https://atlas.staticdomains.app/runtime/janus-213644b/pyodide.asm.wasm",
-      "worker": true
+      "phase": "online",
+      "method": "GET",
+      "worker": true,
+      "body": false,
+      "permitted": true
     },
     {
+      "id": "1486.6",
       "blocked": null,
-      "body": false,
-      "id": "1179.7",
-      "method": "GET",
-      "permitted": true,
-      "phase": "online",
       "status": 200,
       "url": "https://atlas.staticdomains.app/runtime/janus-213644b/pyodide-lock.json",
-      "worker": true
+      "phase": "online",
+      "method": "GET",
+      "worker": true,
+      "body": false,
+      "permitted": true
     },
     {
+      "id": "1486.7",
       "blocked": null,
-      "body": false,
-      "id": "1179.8",
-      "method": "GET",
-      "permitted": true,
-      "phase": "online",
       "status": 200,
       "url": "https://atlas.staticdomains.app/runtime/janus-213644b/pyodide.asm.js",
-      "worker": true
+      "phase": "online",
+      "method": "GET",
+      "worker": true,
+      "body": false,
+      "permitted": true
     },
     {
+      "id": "1486.8",
       "blocked": null,
-      "body": false,
-      "id": "1179.9",
-      "method": "GET",
-      "permitted": true,
-      "phase": "online",
       "status": 200,
       "url": "https://atlas.staticdomains.app/runtime/janus-213644b/sqlite3-1.0.0-cp312-cp312-pyodide_2024_0_wasm32.whl",
-      "worker": true
+      "phase": "online",
+      "method": "GET",
+      "worker": true,
+      "body": false,
+      "permitted": true
+    },
+    {
+      "id": "471C372F8191EDA79B98A1428DB81545",
+      "blocked": null,
+      "status": 200,
+      "url": "https://atlas.staticdomains.app/",
+      "phase": "erase",
+      "method": "GET",
+      "worker": false,
+      "body": false,
+      "permitted": true
     }
   ],
+  "matches": 0,
+  "channels": 0,
+  "writes": 0,
+  "workerAssets": 6,
+  "cookieCount": 0,
+  "blocked": [],
+  "failures": [],
   "responses": [
+    200,
     200,
     200,
     200,
@@ -187,8 +178,47 @@
     200,
     200
   ],
-  "time": "2026-12-29T02:55:19Z",
-  "verdict": "FAIL",
-  "workerAssets": 6,
-  "writes": 0
+  "checks": {
+    "controlSocket": "PASS",
+    "controlTransport": "PASS",
+    "controlWorkerSocket": "PASS",
+    "controlWorkerTransport": "PASS",
+    "controlPost": "PASS",
+    "controlWorker": "PASS",
+    "controlStorage": "PASS",
+    "controlDeletion": "PASS",
+    "controlCookie": "PASS",
+    "controlDatabase": "PASS",
+    "controlRetained": "PASS",
+    "controlExecution": "PASS",
+    "controlOffline": "PASS",
+    "import": "PASS",
+    "janus": "PASS",
+    "offlineImport": "PASS",
+    "offlineJanus": "PASS",
+    "decoder": "PASS",
+    "reconstruction": "PASS",
+    "mutations": "PASS",
+    "bank": "PASS",
+    "inert": "PASS",
+    "persistence": "PASS",
+    "delivery": "PASS",
+    "markers": "PASS",
+    "channels": "PASS",
+    "assets": "PASS",
+    "offlineSilence": "PASS",
+    "erase": "PASS"
+  },
+  "channelControls": {
+    "socket": true,
+    "transport": true,
+    "workerSocket": true,
+    "workerTransport": true
+  },
+  "browser": "HeadlessChrome/159.0.8154.112",
+  "mission": "atlas",
+  "focus": "all",
+  "cleanup": true,
+  "time": "2026-12-29T03:20:17Z",
+  "verdict": "PASS"
 }

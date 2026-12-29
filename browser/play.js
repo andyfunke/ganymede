@@ -78,7 +78,6 @@
     await click('Create', panel)
     await click('Commit to Bank', panel)
     evidence.bank = /Banked/.test(text('#hmPanel'))
-    evidence.eraseOffered = [...document.querySelectorAll('button')].some(b => /erase all session data/i.test(b.textContent))
   }
   evidence.inert = document.documentElement.dataset.ganymede !== id
   return evidence

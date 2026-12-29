@@ -65,7 +65,7 @@ function Observe-Event($event) {
         }
         'Target.attachedToTarget' {
             $child = $p.sessionId
-            if ($phase -ne 'control') { $workers[$child]=$true }
+            if ($phase -ne 'control' -and $p.targetInfo.type -eq 'worker') { $workers[$child]=$true }
             Send-Command 'Network.enable' @{} $child
             Send-Command 'Target.setAutoAttach' $follow $child
             if ($phase -eq 'offline') { $report.newOfflineWorker=$true }
@@ -87,7 +87,11 @@ function Observe-Event($event) {
             $allowed = $assets -ccontains $r.url
             $body = [bool]($r.hasPostData -or $r.postData)
             $ok = $allowed -and $r.method -ceq 'GET' -and !$body -and $phase -ne 'offline'
-            if ($r.url -eq $site -and $report.requests.Count -gt 0) { $ok=$false }
+            if ($r.url -eq $site) {
+                $prior=@($report.requests | Where-Object url -eq $site).Count
+                $ok=$ok -and !$session -and $p.type -eq 'Document' -and (
+                    ($phase -eq 'delivery' -and $prior -eq 0) -or ($phase -eq 'erase' -and $prior -eq 1))
+            } elseif ($phase -eq 'erase') { $ok=$false }
             $label = if ($allowed) {$r.url} else {($r.url -split '[?#]')[0] -replace $markerPattern,'[fixture]'}
             $report.requests += [ordered]@{id=$p.requestId;phase=$phase;url=$label;method=$r.method;body=$body;worker=[bool]$session;permitted=$ok}
         }
@@ -99,9 +103,16 @@ function Observe-Event($event) {
                 }
             }
         }
-        'Network.webSocketCreated' {if ($phase -ne 'control') {$report.channels++}}
-        'Network.webSocketFrameSent' {if ($phase -ne 'control') {$report.channels++}}
-        'Network.webTransportCreated' {if ($phase -ne 'control') {$report.channels++}}
+        {$_ -in 'Network.webSocketCreated','Network.webTransportCreated','Network.webSocketFrameSent'} {
+            if ($phase -ne 'control') {$report.channels++; break}
+            $scope = if ($session) {'worker'} else {'page'}
+            if ($event.method -eq 'Network.webSocketCreated' -and $p.url -ceq "wss://127.0.0.1:1/$scope-$marker") {
+                $channelControls[$(if ($session) {'workerSocket'} else {'socket'})]=$true
+            }
+            if ($event.method -eq 'Network.webTransportCreated' -and $p.url -ceq "https://127.0.0.1:1/$scope-$marker") {
+                $channelControls[$(if ($session) {'workerTransport'} else {'transport'})]=$true
+            }
+        }
         'DOMStorage.domStorageItemAdded' {
             if ($phase -eq 'control' -and $p.newValue -eq $marker) { $observed.storage=$true }
             if ($phase -ne 'control' -and $p.storageId.isLocalStorage) { $report.writes++ }
@@ -110,6 +121,11 @@ function Observe-Event($event) {
             if ($phase -ne 'control' -and $p.storageId.isLocalStorage) { $report.writes++ }
         }
         'DOMStorage.domStorageItemRemoved' {
+            if ($phase -eq 'erase' -and !$p.storageId.isLocalStorage -and $p.storageId.securityOrigin -eq $site.TrimEnd('/')) {
+                $script:remainingHistory=@($remainingHistory | Where-Object { $_ -cne $p.key })
+                if ($p.key -eq 'atlas.recent.v1') {$report.erasure.recentRemoved=$true}
+                if ($p.key -ceq ('atlas.multiverse.2:ganymede-'+$report.offline)) {$report.erasure.historyRemoved=$true}
+            }
             if ($phase -eq 'control' -and $p.key -eq 'transient') { $observed.deletion=$true }
         }
         'Runtime.consoleAPICalled' {
@@ -148,6 +164,10 @@ function Open-Document($url) {
     $script:loaded=$false
     $nav = Invoke-CommandLine 'Page.navigate' @{url=$url}
     if ($nav.errorText) {throw $nav.errorText}
+    Wait-Document $url
+}
+
+function Wait-Document($url) {
     $end=[datetime]::UtcNow.AddSeconds(40)
     while (!$loaded) {
         if ([datetime]::UtcNow -gt $end) { throw 'Page load timed out' }

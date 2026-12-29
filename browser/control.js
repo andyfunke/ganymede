@@ -13,9 +13,20 @@
     request.onsuccess = () => { request.result.close(); ok() }
   })
   await fetch('/post?' + secret, {method:'POST',body:secret})
-  const code = "fetch('data:text/plain,worker-GANYMEDE_TOKEN').then(()=>postMessage('done'))"
+  // Loopback only. Observe creation, never send an application message.
+  function channels(scope, token) {
+    const path = '127.0.0.1:1/' + scope + '-' + token
+    const socket = new WebSocket('wss://' + path)
+    const transport = new WebTransport('https://' + path)
+    transport.ready.catch(() => {})
+    transport.closed.catch(() => {})
+    setTimeout(() => { socket.close(); transport.close() }, 150)
+  }
+  channels('page',secret)
+  const code = '(' + channels + ")('worker','GANYMEDE_TOKEN');fetch('data:text/plain,worker-GANYMEDE_TOKEN').then(()=>postMessage('done'))"
   const worker = new Worker(URL.createObjectURL(new Blob([code], {type:'text/javascript'})))
   await new Promise((ok, fail) => {worker.onmessage = ok; worker.onerror = fail})
+  await new Promise(ok => setTimeout(ok, 400))
   worker.terminate()
   return {
     signal: document.documentElement.dataset.ganymede,
